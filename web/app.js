@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import * as CANNON from 'cannon-es';
 import { initRules } from './rules.js?v=20261111b';
-import { initBook } from './rulebook.js?v=20261111b';
+import { initBook } from './rulebook.js?v=20261217';
 import { initMove } from './move.js?v=20261111b';
 
 const $ = (s) => document.querySelector(s);
@@ -115,8 +115,9 @@ scene.add(table);
 
 // 地图纸张
 const maxTex = renderer.capabilities.maxTextureSize;
-loadMsg('载入地图贴图（' + (maxTex >= 8192 ? '8K' : '4K') + '）');
-const mapTex = await new THREE.TextureLoader().loadAsync(maxTex >= 8192 ? 'map_8k.jpg' : 'map_4k.jpg');
+const largeMap = maxTex >= 8192 && Math.min(innerHeight, innerWidth) > 820;
+loadMsg('载入地图贴图（' + (largeMap ? '8K' : '4K') + '）');
+const mapTex = await new THREE.TextureLoader().loadAsync(largeMap ? 'map_8k.jpg' : 'map_4k.jpg');
 mapTex.colorSpace = THREE.SRGBColorSpace;
 mapTex.anisotropy = renderer.capabilities.getMaxAnisotropy();
 const sheet = new THREE.Mesh(new THREE.BoxGeometry(SW / 10, 0.04, SH / 10),

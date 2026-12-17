@@ -1,0 +1,75 @@
+#guide{position:fixed;z-index:6;left:var(--gl);bottom:18px;max-width:calc(100vw - 24px);font-size:17px}
+#guide #askOpen{font-size:17px;padding:10px 20px;box-shadow:0 4px 15px #0006}
+#askBody{box-sizing:border-box;max-height:calc(100vh - 148px);overflow:auto;background:#171b14fc;border:1px solid #78795a;box-shadow:0 10px 32px #0008;width:min(465px,100vw - 24px);padding:15px 21px}
+#guide header,#guide form,#guide .split,#sources{display:flex;gap:10px;align-items:center}
+#guide button:not(.primary){background:none;cursor:pointer;color:#e8c67c;border:0;padding:0}
+#guide button:not(.primary):hover{text-decoration:underline}
+#guide header{margin-bottom:13px;font-size:20px}
+#guideState{color:#b9bf9d;margin-left:auto;font-size:14px}
+#guide #askClose{font-size:24px;color:var(--muted);line-height:1}
+#guide #question{flex:1;min-width:0;background:#282f20;border:1px solid #5a644a;border-radius:4px;padding:8px 10px}
+#guide #askForm button{padding:8px 12px}
+#guideIntro{font-size:15px;margin:20px 0 12px;color:var(--muted)}
+#guideIntro button{display:block;margin-top:10px}
+#answer{margin:16px 0 12px}
+#answer h4{font-size:15px;margin:0 0 8px;font-weight:500;color:#c1c49f}
+#answer h3{font-size:23px;line-height:1.45;margin:6px 0 10px}
+#answer p{margin:8px 0 0;line-height:1.65;font-size:17px}
+#answer .split{justify-content:space-between;border-top:1px solid #393e30;padding:6px 0}
+#answer .split b{color:#c5d590}
+#answer .note{color:#f1d28e}
+#sources{gap:20px;font-size:16px}
+#guide footer{border-top:1px solid #414738;margin-top:14px;padding-top:10px;font-size:13px;color:#a7ab96}
+#guide footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px}
+#guide #askClose{font-size:26px;padding:0 4px}
+#guideIntro button{font-size:16px;padding-block:3px}
+#guide #askBody{overscroll-behavior:contain;scrollbar-width:thin}
+#guide #sources{flex-wrap:wrap;gap:5px 16px}
+#guide #sources button{padding-block:4px}
+#guide button:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+#guide #askForm input{box-sizing:border-box}
+#loading{z-index:5}
+#book{z-index:10}
+#guideMode{max-width:100%}
+@media(max-width:1100px) and (min-width:821px) {
+ #askBody{width:min(440px,100vw - 392px)}
+}
+@media (max-width:820px){
+  #guide{bottom:calc(68px + env(safe-area-inset-bottom,0px));font-size:15px;left:var(--gl)}
+  #guide #askOpen{font-size:15px; padding:8px 14px}
+  #guide #askBody{padding:12px 14px;max-height:calc(100dvh - 174px - env(safe-area-inset-bottom,0px));max-width:calc(100vw - var(--gl) - var(--gr))}
+  #guide header{font-size:17px;gap:4px;margin-bottom:10px}
+  #guide #guideState{font-size:12px}
+  #guide #question{font-size:16px}
+  #guide #askForm{gap:6px}
+  #guide #askForm button{padding:9px}
+  #guide #answer h3{font-size:20px}
+  #guide #answer p,#guide #sources,#guideIntro button{font-size:15px}
+  #guide #answer .split{padding:4px 0}
+  #guide footer{font-size:12px}
+  .rail{max-width:calc(100vw - var(--gl) - var(--gr));box-sizing:border-box;justify-content:space-between}
+  .rail button{padding:0;width:clamp(30px,calc((100vw - 50px) / 8),42px)}
+  #hud{gap:3px;box-sizing:border-box}
+  #hudR{gap:4px}
+  #hudR #sync{font-size:11px;padding:1px 4px}
+  #sideSel button{padding:3px 6px}
+  #phaseRail span:not(.now){display:none}
+  #phaseRail span.now{clip-path:none;padding:0 4px;font-size:12px}
+  #clock{gap:7px}
+  #turnTrack i{width:clamp(14px,4vw,22px);height:23px;font-size:12px}
+  #turnTrack i.now{height:28px;width:22px;font-size:17px}
+  #order{padding:6px;top:calc(91px + env(safe-area-inset-top,0px));gap:5px}
+  #orderText{font-size:12px}
+  #nextPhase{font-size:13px;padding:6px}
+  #weather{font-size:11px;padding:2px 4px}
+  #right:not(.mclosed) ~ #guide #askOpen,.pop:not([hidden]) ~ #guide #askOpen,#selbar:not([hidden]) ~ #guide #askOpen{visibility:hidden}
+  @media(max-height:545px){#guide #askBody{max-height:calc(100dvh - 85px)}}
+}
+@media(max-width:435px){
+  #hudR #peers{display:none}
+  #hudR{justify-content:flex-end}
+  #hud{--hud-h:83px}
+  #score{gap:5px}
+}
+@media(max-width:435px){#hudR #sync{border:none} #hudR #syncText{display:none}}
+#bookPages .bpage{flex-shrink:0}

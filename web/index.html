@@ -3,9 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>突出部之矛 桌面战场</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
+<link rel="icon" href="data:,">
 <style>
 /* 版式：全屏 3D 桌面为底。顶部一条作战钟（回合轨 + 阶段轨 + 比分），其下是一句当前命令和“结束阶段”；
    左缘一列工具，右侧参谋板，底部是选中算子的档案条。界面只有一种深色野战灰，黄铜只留给“现在该做什么”。 */
@@ -226,6 +224,7 @@ th{font-family:var(--f-label);letter-spacing:.06em;color:var(--muted);font-weigh
 }
 @media (prefers-reduced-motion:reduce){#toast,.btn{transition:none}}
 </style>
+<link rel="stylesheet" href="guide.css?v=20261217">
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h12l-2.5 4L17 12H5"/></symbol>
@@ -408,9 +407,21 @@ th{font-family:var(--f-label);letter-spacing:.06em;color:var(--muted);font-weigh
 
 <script type="importmap">
 {"imports":{
-  "three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-  "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/",
-  "cannon-es":"https://cdn.jsdelivr.net/npm/cannon-es@0.20.0/dist/cannon-es.js"
+  "three":"./vendor/three.module.js",
+  "three/addons/":"./vendor/",
+  "cannon-es":"./vendor/cannon-es.js"
 }}
 </script>
-<script type="module" src="app.js?v=20261111b"></script>
+<aside id="guide" aria-label="AI 规则助手">
+  <button class="btn primary" id="askOpen" aria-controls="askBody" aria-expanded="false">AI 规则助手</button>
+  <section hidden id="askBody">
+    <header><strong>AI 规则助手</strong><span id="guideState">正在准备棋局</span><button id="askClose" aria-label="收起规则助手">×</button></header>
+    <form id="askForm"><input id="question" aria-label="规则问题" autocomplete="off" enterkeyhint="search" maxlength="96" placeholder="用自己的话问一句…" required><button class="btn primary">查规则</button></form>
+    <div id="guideIntro">点一道题试试<button>还没走棋，美方哪来的10分？</button><button>第一回合，为什么棋子拖不动？</button><button>这盘棋一共下几轮？</button></div>
+    <article aria-live="polite" id="answer" hidden></article>
+    <div id="sources"></div>
+    <footer><span id="guideMode"></span><button id="guideAgain" hidden>换个问题</button></footer>
+  </section>
+</aside>
+<script type="module" src="./guide.js?v=20261217"></script>
+<script type="module" src="./app.js?v=20261217"></script>

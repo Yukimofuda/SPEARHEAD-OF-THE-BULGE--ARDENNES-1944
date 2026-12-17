@@ -1,6 +1,6 @@
 // 规则书阅读器：逐页显示预先渲染好的页面图片（按需加载），并可下载原版 PDF
 const $ = (s) => document.querySelector(s);
-let pages = null, observer = null, current = 1;
+let pages = null, current = 1;
 
 function goto(n) {
   const box = document.querySelector(`.bpage[data-n="${Math.max(1, Math.min(pages.length, n))}"]`);
@@ -28,11 +28,20 @@ async function openBook(pdfUrl, toast) {
     img.src = p.src; img.style.cssText = 'display:block;width:100%;height:auto';
     box.append(img); root.append(box);
   });
-  observer = new IntersectionObserver((ents) => {
-    for (const en of ents) if (en.isIntersecting) { current = +en.target.dataset.n; $('#bookPage').textContent = `${current} / ${pages.length}`; }
-  }, { root, threshold: 0.35 });
-  document.querySelectorAll('.bpage').forEach((b) => observer.observe(b));
-  $('#bookPage').textContent = `1 / ${pages.length}`;
+  // A tall phone can show two pages. Track the page near the top of the
+  // reading area, not the last page to intersect the viewport.
+  function updatePage() {
+    if ($('#book').hidden) return;
+    const y = root.getBoundingClientRect().top + Math.min(root.clientHeight / 4, 115);
+    const top = Array.from(root.children).find(box => box.getBoundingClientRect().bottom > y);
+    if (!top) return;
+    current = root.scrollTop + root.clientHeight >= root.scrollHeight - 1
+      ? pages.length : Number(top.dataset.n);
+    $('#bookPage').textContent = current + ' / ' + pages.length;
+  }
+  root.addEventListener('scroll', updatePage, {passive: true});
+  addEventListener('resize', updatePage);
+  updatePage();
 
   let dl = null;
   try { dl = window.claude?.use ? await window.claude.use('downloads') : null; } catch { dl = null; }
@@ -50,6 +59,15 @@ async function openBook(pdfUrl, toast) {
       btn.disabled = false; btn.textContent = '下载 PDF';
     };
   }
+}
+
+// Open the same overlay from search, even on a slow connection.
+export async function readPage(n) {
+  await openBook($('#bookBtn').dataset.pdf);
+  if (!pages || $('#book').hidden) return;
+  goto(n);
+  current = n;
+  $('#bookPage').textContent = n + ' / ' + pages.length;
 }
 
 export function initBook(toast) {
