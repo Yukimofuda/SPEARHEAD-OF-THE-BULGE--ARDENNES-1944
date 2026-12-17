@@ -4,6 +4,12 @@ let pages = null, current = 1;
 
 function goto(n) {
   const box = document.querySelector(`.bpage[data-n="${Math.max(1, Math.min(pages.length, n))}"]`);
+  // Prioritize the cited page over nearby pages fetched by lazy loading.
+  const img = box?.querySelector('img');
+  if (img && !img.complete) {
+    img.fetchPriority = 'high';
+    img.loading = 'eager';
+  }
   box?.scrollIntoView({ block: 'start' });
 }
 
@@ -25,8 +31,22 @@ async function openBook(pdfUrl, toast) {
     if (p.w > p.h) box.style.width = 'min(1200px, 100%)';
     const img = document.createElement('img');
     img.loading = 'lazy'; img.decoding = 'async'; img.alt = `第 ${i + 1} 页`;
+    const status = document.createElement('span');
+    status.textContent = `正在载入第 ${i + 1} 页…`;
+    status.style.cssText = 'position:absolute;left:50%;top:30%;transform:translateX(-50%);background:#fff;color:#4c4c3f;font-size:14px;padding:6px;white-space:nowrap';
+    img.onload = () => status.remove();
+    img.onerror = () => {
+      const retry = document.createElement('button');
+      retry.className = 'btn primary';
+      retry.textContent = `第 ${i + 1} 页加载失败，点此重试`;
+      retry.onclick = () => {
+        status.textContent = `正在载入第 ${i + 1} 页…`;
+        img.src = p.src;
+      };
+      status.replaceChildren(retry);
+    };
     img.src = p.src; img.style.cssText = 'display:block;width:100%;height:auto';
-    box.append(img); root.append(box);
+    box.append(img, status); root.append(box);
   });
   // A tall phone can show two pages. Track the page near the top of the
   // reading area, not the last page to intersect the viewport.

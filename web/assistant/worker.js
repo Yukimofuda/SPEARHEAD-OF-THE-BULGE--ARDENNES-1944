@@ -18,16 +18,24 @@ async function load(name) {
 }
 
 async function init() {
-  const [spec, index, model] = await Promise.all([
+  // Load both large files on the first question. Otherwise the runtime only
+  // starts its download once the entire ONNX graph has arrived.
+  const [spec, index, model, wasm] = await Promise.all([
     load('tokenizer.json'), load('vectors.f32'), load('bge.onnx'),
+    load('ort/ort-wasm-simd-threaded.wasm'),
   ]);
   tokenizer = spec;
   vectors = new Float32Array(index);
   const rows = topics.reduce((sum, topic) => sum + topic.examples.length + 1, 0);
   if (vectors.length !== rows * dim) throw new Error('规则索引长度不符');
-  session = await ort.InferenceSession.create(new Uint8Array(model), {
-    executionProviders: ['wasm'], graphOptimizationLevel: 'all',
-  });
+  ort.env.wasm.wasmBinary = new Uint8Array(wasm);
+  try {
+    session = await ort.InferenceSession.create(new Uint8Array(model), {
+      executionProviders: ['wasm'], graphOptimizationLevel: 'all',
+    });
+  } finally {
+    delete ort.env.wasm.wasmBinary;
+  }
 }
 
 // Same normalized CLS embeddings and 75:25 top-two aggregation as the Python demo.

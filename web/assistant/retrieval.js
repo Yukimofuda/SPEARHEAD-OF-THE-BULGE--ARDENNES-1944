@@ -57,7 +57,9 @@ function connect() {
   const pending = new Map();
   let resolveReady, rejectReady;
   const ready = new Promise((ok, fail) => { resolveReady = ok; rejectReady = fail; });
-  const timeout = setTimeout(() => close('模型加载超时'), 180000);
+  // A local result is already on screen. Allow slow mobile connections to
+  // finish a first download without discarding it at the three minute mark.
+  const timeout = setTimeout(() => close('模型加载超时'), 360000);
   function close(reason) {
     clearTimeout(timeout);
     const error = new Error(reason || '模型加载失败');
